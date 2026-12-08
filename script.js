@@ -183,31 +183,42 @@ function abrirDetalhes(id) {
 
     trocarTela("tela2");
 
-    const nome = document.getElementById("nomeAtivo");
-    if (nome) nome.textContent = equipamento.nome;
+    document.getElementById("detalheNome").textContent = equipamento.nome;
 
-    const status = document.getElementById("statusAtivo");
-    if (status) status.textContent = equipamento.status;
+    document.getElementById("detalheIdentificacao").textContent =
+        "Código: " + equipamento.id + " | Setor: " + equipamento.setor;
 
-    const temperatura = document.getElementById("temperatura");
-    if (temperatura) temperatura.textContent = equipamento.temperatura;
+    document.getElementById("detalheDescricao").textContent =
+        "Status: " + equipamento.status + " | Produção: " + equipamento.producao;
 
-    const vibracao = document.getElementById("vibracao");
-    if (vibracao) vibracao.textContent = equipamento.vibracao;
+    document.getElementById("detalheTemperatura").textContent =
+        equipamento.temperatura;
 
-    const producao = document.getElementById("producao");
-    if (producao) producao.textContent = equipamento.producao;
+    document.getElementById("detalheCorrente").textContent =
+        equipamento.corrente;
+
+    document.getElementById("detalheCiclos").textContent =
+        equipamento.ciclos;
+
+    document.getElementById("detalheVibracao").textContent =
+        equipamento.vibracao;
 
     const tabela = document.getElementById("tabelaEspecificacoes");
     tabela.innerHTML = "";
 
     equipamento.especificacoes.forEach(function(item) {
         const linha = document.createElement("tr");
-        const coluna = document.createElement("td");
+        const partes = item.split(":");
 
-        coluna.textContent = item;
+        const coluna1 = document.createElement("td");
+        coluna1.textContent = partes[0];
 
-        linha.appendChild(coluna);
+        const coluna2 = document.createElement("td");
+        coluna2.textContent = partes[1] || "";
+
+        linha.appendChild(coluna1);
+        linha.appendChild(coluna2);
+
         tabela.appendChild(linha);
     });
 
@@ -220,6 +231,8 @@ function abrirDetalhes(id) {
 
         historico.appendChild(paragrafo);
     });
+
+    document.getElementById("selecionarAtivo").value = id;
 }
 
 document.getElementById("formOS").addEventListener("submit", function(event) {
