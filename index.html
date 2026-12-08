@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<hea
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Metalúrgica Digital</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -11,354 +12,306 @@
     <h1>METALÚRGICA DIGITAL</h1>
     <p>Planta Industrial e Equipamentos</p>
 
-    <button onclick="trocarTela('tela1')">1. Monitoramento</button>
-    <button onclick="trocarTela('tela2')">2. Detalhes do Robô</button>
-    <button onclick="trocarTela('tela3')">3. Ordem de Serviço</button>
-    <button onclick="trocarTela('tela4')">4. Comunicados</button>
+    <nav aria-label="Navegação principal">
+        <button onclick="trocarTela('tela1')">1. Monitoramento & Alertas</button>
+        <button onclick="trocarTela('tela2')">2. Detalhes do Robô / Ativos</button>
+        <button onclick="trocarTela('tela3')">3. Ordem de Serviço (OS)</button>
+        <button onclick="trocarTela('tela4')">4. Comunicados & Decisões</button>
+    </nav>
 </header>
 
-<main id="tela1" class="tela ativa">
+<main>
 
-    <h2>Monitoramento da Linha de Produção</h2>
-    <p>Acompanhe os equipamentos da fábrica.</p>
+    <section id="tela1" class="tela ativa">
 
-    <div class="indicadores">
+        <h2>Monitoramento da Linha de Produção</h2>
+        <p>Acompanhe os equipamentos da fábrica.</p>
 
-        <div class="card">
-            <h3>Equipamentos</h3>
-            <h2>78</h2>
-            <p>Total da planta</p>
+        <div class="alerta">
+            <strong class="falha">ALERTA CRÍTICO ATIVO</strong>
+            <p>Robô Solda Ponto KUKA apresenta temperatura acima do limite nominal.</p>
+            <button onclick="abrirDetalhes('R-01')">Ver equipamento</button>
         </div>
-
-        <div class="card">
-            <h3>Em funcionamento</h3>
-            <h2>24</h2>
-            <p>Equipamentos normais</p>
-        </div>
-
-        <div class="card">
-            <h3>Atenção</h3>
-            <h2>2</h2>
-            <p>Precisam de revisão</p>
-        </div>
-
-        <div class="card">
-            <h3>Com falha</h3>
-            <h2>2</h2>
-            <p>Precisam de manutenção</p>
-        </div>
-
-    </div>
-
-    <h3>Buscar Equipamentos</h3>
-
-    <div class="filtros">
-        <input type="text" placeholder="Digite o nome do equipamento">
-
-        <select>
-            <option>Todos os setores</option>
-        </select>
-
-        <select>
-            <option>Todos os status</option>
-        </select>
-    </div>
-
-    <h2>Lista de Equipamentos</h2>
-
-    <div class="equipamentos">
-
-        <div class="equipamento">
-            <h3>Robô Solda Ponto KUKA</h3>
-            <p>Setor: Solda Ponto</p>
-            <p>Status: <span class="falha">FALHA</span></p>
-            <p>Temperatura: 94°C</p>
-            <p>Óleo: 61,5%</p>
-            <button>Detalhes</button>
-            <button>Abrir OS</button>
-        </div>
-
-        <div class="equipamento">
-            <h3>Robô Solda MIG ABB</h3>
-            <p>Setor: Solda MIG</p>
-            <p>Status: <span class="atencao">ATENÇÃO</span></p>
-            <p>Temperatura: 76°C</p>
-            <p>Óleo: 83%</p>
-            <button>Detalhes</button>
-            <button>Abrir OS</button>
-        </div>
-
-        <div class="equipamento">
-            <h3>Prensa Hidráulica</h3>
-            <p>Setor: Estamparia</p>
-            <p>Status: <span class="falha">FALHA</span></p>
-            <p>Temperatura: 88°C</p>
-            <p>Óleo: 54%</p>
-            <button>Detalhes</button>
-            <button>Abrir OS</button>
-        </div>
-
-        <div class="equipamento">
-            <h3>Robô Solda FANUC</h3>
-            <p>Setor: Solda Ponto</p>
-            <p>Status: <span class="ok">OK</span></p>
-            <p>Temperatura: 58°C</p>
-            <p>Óleo: 94%</p>
-            <button>Detalhes</button>
-            <button>Abrir OS</button>
-        </div>
-
-        <div class="equipamento">
-            <h3>Cabine de Pintura</h3>
-            <p>Setor: Pintura</p>
-            <p>Status: <span class="ok">OK</span></p>
-            <p>Temperatura: 26°C</p>
-            <p>Óleo: 91%</p>
-            <button>Detalhes</button>
-            <button>Abrir OS</button>
-        </div>
-
-        <div class="equipamento">
-            <h3>Robô Solda MIG Yaskawa</h3>
-            <p>Setor: Solda MIG</p>
-            <p>Status: <span class="atencao">ATENÇÃO</span></p>
-            <p>Temperatura: 71°C</p>
-            <p>Óleo: 85%</p>
-            <button>Detalhes</button>
-            <button>Abrir OS</button>
-        </div>
-
-    </div>
-
-</main>
-
-<main id="tela2" class="tela">
-
-    <div class="visao">
-        <h3>🔧 Visão: Técnico de Manutenção</h3>
-        <p>Controles ampliados para manutenção e acompanhamento dos equipamentos.</p>
-    </div>
-
-    <div class="topo">
-        <button onclick="trocarTela('tela1')">← Voltar ao Monitoramento</button>
-        <label>Trocar ativo:
-            <select>
-                <option>R-01 Robô Solda Ponto</option>
-                <option>R-02 Robô Solda MIG</option>
-            </select>
-        </label>
-    </div>
-
-    <div class="painel">
-        <h2>Robô Solda Ponto KUKA KR-210</h2>
-        <p>R-01 | FALHA | Setor: Solda Ponto</p>
-        <p>Célula principal de ponteamento estrutural do chassi — Linha Automotiva A.</p>
-
-        <button onclick="trocarTela('tela3')">
-            Abrir Ordem de Serviço para este Ativo
-        </button>
 
         <div class="indicadores">
-            <div class="card">
-                <h3>🌡 Temperatura</h3>
-                <h2 class="falha">94 °C</h2>
-                <p>Limite nominal: 80 °C</p>
-            </div>
 
             <div class="card">
-                <h3>⚡ Corrente Elétrica</h3>
-                <h2>48.5 A</h2>
-                <p>Trifásico 380V</p>
+                <h3>OEE GLOBAL DA PLANTA</h3>
+                <h2>78.4%</h2>
+                <p>Eficiência Global dos Equipamentos no turno</p>
             </div>
 
             <div class="card">
-                <h3>🔄 Ciclos Operados</h3>
-                <h2>142.890</h2>
-                <p>Revisão a cada 150k</p>
+                <h3>ATIVOS EM OPERAÇÃO (OK)</h3>
+                <h2 id="totalOk">0</h2>
+                <p>Equipamentos funcionando normalmente</p>
             </div>
 
             <div class="card">
-                <h3>〽 Vibração Eixo</h3>
-                <h2>4.2 mm/s</h2>
-                <p>ISO 10816-3</p>
+                <h3>ALERTA PREDITIVO (ATENÇÃO)</h3>
+                <h2 id="totalAtencao">0</h2>
+                <p>Equipamentos que precisam de acompanhamento</p>
             </div>
-        </div>
-    </div>
 
-    <div class="colunas">
-        <div class="painel">
-            <h3>Especificações Técnicas do Equipamento</h3>
-            <table>
-                <tr><th>Parâmetro técnico</th><th>Especificação</th></tr>
-                <tr><td>Fabricante / Modelo</td><td>KUKA Robotics KR 210 R2700</td></tr>
-                <tr><td>Carga Útil Máxima</td><td>210 kg / Alcance 2.700 mm</td></tr>
-                <tr><td>Controlador IHM</td><td>KR C4 Industrial Ethernet</td></tr>
-                <tr><td>Pinça de Solda</td><td>Servo-pinça MFDC 1000Hz</td></tr>
-                <tr><td>Protocolo IoT</td><td>OPC-UA / MQTT Broker Planta 01</td></tr>
-                <tr><td>Última Preventiva</td><td>12/10/2026</td></tr>
-            </table>
+            <div class="card">
+                <h3>PARADA/FALHA CRÍTICA</h3>
+                <h2 id="totalFalha">0</h2>
+                <p>Equipamentos com falhas identificadas</p>
+            </div>
+
         </div>
 
-        <div class="painel">
-            <h3>🕘 Histórico de Alertas e Telemetria IoT</h3>
+        <h3>Buscar Equipamentos</h3>
 
-            <div class="alerta">
-                <strong class="falha">FALHA</strong>
-                <p>Alarme E-402: Temperatura do transformador excedeu 90°C.</p>
-                <small>Hoje, 19:42</small>
-            </div>
+        <div class="filtros">
 
-            <div class="alerta">
-                <strong class="atencao">ATENÇÃO</strong>
-                <p>Pré-alarme térmico: 82°C detectado durante pico de ciclo.</p>
-                <small>Hoje, 18:15</small>
-            </div>
+            <label for="busca">Nome ou código do equipamento:</label>
+            <input type="text" id="busca" placeholder="Digite o nome ou código">
 
-            <div class="alerta">
-                <strong class="ok">OK</strong>
-                <p>Calibração de eletrodos concluída sem desvios.</p>
-                <small>Ontem, 14:10</small>
-            </div>
+            <label for="filtroSetor">Setor:</label>
+            <select id="filtroSetor">
+                <option value="">Todos os setores</option>
+                <option value="Solda Ponto">Solda Ponto</option>
+                <option value="Solda MIG">Solda MIG</option>
+                <option value="Estamparia">Estamparia</option>
+                <option value="Pintura">Pintura</option>
+            </select>
+
+            <label for="filtroStatus">Status:</label>
+            <select id="filtroStatus">
+                <option value="">Todos os status</option>
+                <option value="Ok">OK</option>
+                <option value="Atenção">Atenção</option>
+                <option value="Falha">Falha</option>
+            </select>
+
+            <button type="button" onclick="limparFiltros()">Limpar filtros</button>
+
         </div>
-    </div>
 
-</main>
+        <h2>Lista de Equipamentos</h2>
 
-<main id="tela3" class="tela">
+        <div id="listaEquipamentos" class="equipamentos"></div>
 
-    <div class="visao">
-        <h3>🔧 Visão: Técnico de Manutenção</h3>
-        <p>Controles ampliados para manutenção e acompanhamento dos equipamentos.</p>
-    </div>
+        <div id="mensagemVazia" class="alerta" hidden>
+            <h3>Nenhum ativo encontrado</h3>
+            <p>Não encontramos equipamentos com os filtros selecionados.</p>
+            <button onclick="limparFiltros()">Redefinir filtros</button>
+        </div>
 
-    <h2>Abertura e Gestão de Ordem de Serviço (OS)</h2>
-    <p>Registre ocorrências de manutenção corretiva ou preditiva.</p>
+    </section>
 
-    <div class="colunas">
 
-        <div class="painel">
-            <h3>📄 Nova Ordem de Serviço</h3>
+    // TELA 2 //
 
-            <form>
-                <label>Equipamento / Robô Alvo *</label>
-                <select required>
-                    <option value="">Selecione o equipamento...</option>
-                    <option>Robô Solda Ponto KUKA</option>
-                    <option>Robô Solda MIG ABB</option>
-                    <option>Prensa Hidráulica</option>
-                    <option>Robô Solda FANUC</option>
-                </select>
+    <section id="tela2" class="tela">
 
-                <label>Nível de Prioridade *</label>
-                <select required>
-                    <option value="">Selecione a prioridade...</option>
-                    <option>Baixa</option>
-                    <option>Média</option>
-                    <option>Alta</option>
-                    <option>Crítica</option>
-                </select>
+        <div class="visao">
+            <h3>Visão: Técnico de Manutenção</h3>
+            <p>Controles ampliados para manutenção e acompanhamento dos equipamentos.</p>
+        </div>
 
-                <label>Nome / Matrícula do Solicitante *</label>
-                <input type="text" placeholder="Ex: Carlos Silva (Mat. 4092)" required>
+        <div class="topo">
+            <button onclick="trocarTela('tela1')">← Voltar ao Monitoramento</button>
 
-                <label>E-mail Corporativo *</label>
-                <input type="email" placeholder="tecnico@metalurgica.com.br" required>
-
-                <label>Telefone / Celular de Turno *</label>
-                <input type="tel" placeholder="(49) 99988-7766" required>
-
-                <label>Diagnóstico Inicial / Sintoma Observado *</label>
-                <textarea placeholder="Descreva o código de alarme na IHM, ruído anormal, temperatura medida ou peça danificada..." required></textarea>
-
-                <button type="submit">➤ Emitir Ordem de Serviço</button>
-                <button type="reset">Limpar</button>
-            </form>
+            <label for="selecionarAtivo">Trocar ativo:</label>
+            <select id="selecionarAtivo" onchange="abrirDetalhes(this.value)">
+            </select>
         </div>
 
         <div class="painel">
-            <h3>☷ Ordens de Serviço Ativas</h3>
 
-            <div class="alerta">
-                <strong>OS-2026-089</strong>
-                <span class="falha">Crítica (Linha Parada)</span>
-                <h4>[P-04] Prensa Hidráulica Schuler 800T</h4>
-                <p>Vazamento identificado no bloco distribuidor hidráulico B. Necessária substituição de vedação.</p>
-                <small>Solicitante: Marcos Oliveira (Mat. 3104)</small>
-                <small>Hoje, 19:35</small>
+            <h2 id="detalheNome">Selecione um equipamento</h2>
+            <p id="detalheIdentificacao"></p>
+            <p id="detalheDescricao"></p>
+
+            <button onclick="abrirOSSelecionada()">
+                Abrir Ordem de Serviço para este Ativo
+            </button>
+
+            <div class="indicadores">
+
+                <div class="card">
+                    <h3>Temperatura</h3>
+                    <h2 id="detalheTemperatura">--</h2>
+                    <p>Temperatura atual</p>
+                </div>
+
+                <div class="card">
+                    <h3>Corrente Elétrica</h3>
+                    <h2 id="detalheCorrente">--</h2>
+                    <p>Corrente atual</p>
+                </div>
+
+                <div class="card">
+                    <h3>Ciclos Operados</h3>
+                    <h2 id="detalheCiclos">--</h2>
+                    <p>Ciclos realizados</p>
+                </div>
+
+                <div class="card">
+                    <h3>Vibração</h3>
+                    <h2 id="detalheVibracao">--</h2>
+                    <p>Vibração atual</p>
+                </div>
+
             </div>
+
         </div>
 
-    </div>
-
-</main>
-
-<main id="tela4" class="tela">
-
-    <div class="visao">
-        <h3>🔧 Visão: Técnico de Manutenção</h3>
-        <p>Controles ampliados para manutenção e acompanhamento dos equipamentos.</p>
-    </div>
-
-    <h2>Mural de Comunicados e Decisões Operacionais</h2>
-    <p>Canal oficial entre Engenharia de Produção e Equipe de Manutenção do chão de fábrica.</p>
-
-    <div class="colunas">
-
-        <div class="painel">
-            <h3>📝 Registrar Decisão / Comunicado</h3>
-
-            <form>
-                <label>Título da Diretriz *</label>
-                <input type="text" placeholder="Ex: Redirecionamento de lote para Célula R-02" required>
-
-                <label>Categoria</label>
-                <select>
-                    <option>Decisão de Engenharia</option>
-                    <option>Segurança / NR-12</option>
-                    <option>Manutenção</option>
-                    <option>Produção</option>
-                </select>
-
-                <label>Responsável *</label>
-                <input type="text" placeholder="Eng. Rodrigo M." required>
-
-                <label>Instrução Operacional *</label>
-                <textarea placeholder="Detalhe o procedimento para os operadores e técnicos de manutenção..." required></textarea>
-
-                <button type="submit">📡 Publicar no Mural da Planta</button>
-            </form>
-        </div>
-
-        <div class="comunicados">
+        <div class="colunas">
 
             <div class="painel">
-                <span class="atencao">Decisão de Engenharia</span>
-                <small>Hoje, 19:45</small>
-                <h3>Redirecionamento Temporário de Lote — Célula R-01 para R-05</h3>
-                <p>Devido ao sobreaquecimento do transformador no Robô R-01, o lote #442 de chassis deve ser absorvido pela célula FANUC R-05 até a conclusão da Ordem de Serviço.</p>
-                <small>Publicado por: Eng. Rodrigo Rabenhorst</small>
+                <h3>Especificações Técnicas do Equipamento</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parâmetro técnico</th>
+                            <th>Especificação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaEspecificacoes"></tbody>
+                </table>
             </div>
 
             <div class="painel">
-                <span class="atencao">Segurança / NR-12</span>
-                <small>Hoje, 14:00</small>
-                <h3>Inspeção Obrigatória de Cortinas de Luz NR-12 (Estamparia)</h3>
-                <p>Antes de rearmar qualquer prensa hidráulica após manutenção corretiva, validar o teste de intertravamento óptico junto ao líder de turno.</p>
-                <small>Publicado por: Segurança do Trabalho</small>
+                <h3>Histórico de Alertas e Telemetria IoT</h3>
+                <div id="historicoAlertas"></div>
             </div>
 
         </div>
-    </div>
+
+    </section>
+
+
+    <!-- TELA 3 - ORDEM DE SERVIÇO -->
+
+    <section id="tela3" class="tela">
+
+        <div class="visao">
+            <h3>Visão: Técnico de Manutenção</h3>
+            <p>Controles ampliados para manutenção e acompanhamento dos equipamentos.</p>
+        </div>
+
+        <h2>Abertura e Gestão de Ordem de Serviço (OS)</h2>
+        <p>Registre ocorrências de manutenção corretiva ou preditiva.</p>
+
+        <div class="colunas">
+
+            <div class="painel">
+
+                <h3>Nova Ordem de Serviço</h3>
+
+                <form id="formOS">
+
+                    <label for="equipamentoOS">Equipamento / Robô Alvo *</label>
+                    <select id="equipamentoOS" required>
+                        <option value="">Selecione o equipamento...</option>
+                    </select>
+
+                    <label for="prioridadeOS">Nível de Prioridade *</label>
+                    <select id="prioridadeOS" required>
+                        <option value="">Selecione a prioridade...</option>
+                        <option>Baixa</option>
+                        <option>Média</option>
+                        <option>Alta</option>
+                        <option>Crítica</option>
+                    </select>
+
+                    <label for="solicitante">Nome / Matrícula do Solicitante *</label>
+                    <input type="text" id="solicitante" placeholder="Ex: Carlos Silva (Mat. 4092)" required>
+
+                    <label for="emailOS">E-mail Corporativo *</label>
+                    <input type="email" id="emailOS" placeholder="tecnico@metalurgica.com.br" required>
+
+                    <label for="telefoneOS">Telefone / Celular de Turno *</label>
+                    <input type="tel" id="telefoneOS" placeholder="(49) 99988-7766" required>
+
+                    <label for="diagnosticoOS">Diagnóstico Inicial / Sintoma Observado *</label>
+                    <textarea id="diagnosticoOS" placeholder="Descreva o problema encontrado no equipamento..." required></textarea>
+
+                    <button type="submit">Emitir Ordem de Serviço</button>
+                    <button type="button" onclick="salvarRascunho()">Salvar rascunho</button>
+                    <button type="reset">Limpar</button>
+
+                    <p id="mensagemOS" role="status"></p>
+
+                </form>
+
+            </div>
+
+            <div class="painel">
+
+                <h3>Ordens de Serviço Ativas</h3>
+
+                <div id="listaOS">
+                    <p>Nenhuma ordem de serviço cadastrada.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TELA 4 - COMUNICADOS -->
+
+    <section id="tela4" class="tela">
+
+        <div class="visao">
+            <h3>Visão: Técnico de Manutenção</h3>
+            <p>Controles ampliados para manutenção e acompanhamento dos equipamentos.</p>
+        </div>
+
+        <h2>Mural de Comunicados e Decisões Operacionais</h2>
+        <p>Canal oficial entre Engenharia de Produção e Equipe de Manutenção.</p>
+
+        <div class="colunas">
+
+            <div class="painel">
+
+                <h3>Registrar Decisão / Comunicado</h3>
+
+                <form id="formComunicado">
+
+                    <label for="tituloComunicado">Título da Diretriz *</label>
+                    <input type="text" id="tituloComunicado" placeholder="Digite o título" required>
+
+                    <label for="categoriaComunicado">Categoria</label>
+                    <select id="categoriaComunicado">
+                        <option>Engenharia</option>
+                        <option>Segurança NR-12</option>
+                        <option>Passagem de Turno</option>
+                    </select>
+
+                    <label for="responsavelComunicado">Responsável *</label>
+                    <input type="text" id="responsavelComunicado" placeholder="Nome do responsável" required>
+
+                    <label for="textoComunicado">Instrução Operacional *</label>
+                    <textarea id="textoComunicado" placeholder="Detalhe a instrução operacional..." required></textarea>
+
+                    <button type="submit">Publicar no Mural da Planta</button>
+
+                </form>
+
+            </div>
+
+            <div class="comunicados">
+
+                <h3>Comunicados publicados</h3>
+                <div id="listaComunicados"></div>
+
+            </div>
+
+        </div>
+
+    </section>
 
 </main>
 
-function trocarTela(id) {
-    document.querySelectorAll('.tela').forEach(function(tela) {
-        tela.classList.remove('ativa');
-    });
-
-    document.getElementById(id).classList.add('ativa');
-}
+<script src="script.js"></script>
 
 </body>
 </html>
